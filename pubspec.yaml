@@ -1,0 +1,16 @@
+name: flutter_clean_bloc_reference
+description: Reference Melos workspace demonstrating Clean Architecture, BLoC, flavors, DI, and CI.
+publish_to: none
+
+environment:
+  sdk: '^3.7.0'
+
+workspace:
+  - apps/shelf_app
+  - packages/core
+  - packages/feature_auth
+  - packages/feature_catalog
+
+dev_dependencies:
+  melos: ^6.3.2
+  very_good_analysis: ^7.0.0

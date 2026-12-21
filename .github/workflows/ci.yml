@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Format, Analyze, Test & Android Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (pinned)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.29.0'
+          channel: 'stable'
+          cache: true
+
+      - name: Activate Melos
+        run: dart pub global activate melos 6.3.2
+
+      - name: Bootstrap workspace
+        run: melos bootstrap
+
+      - name: Check formatting
+        run: melos run format:check
+
+      - name: Static analysis
+        run: melos run analyze
+
+      - name: Run tests with coverage
+        run: melos run test
+
+      - name: Check NFR-02 coverage threshold
+        run: |
+          sudo apt-get update && sudo apt-get install -y lcov
+          python3 - <<'PY'
+          import glob, re, sys
+          total_lh = 0
+          total_lf = 0
+          domain_lh = 0
+          domain_lf = 0
+          for path in glob.glob('**/coverage/lcov.info', recursive=True):
+              in_critical = False
+              with open(path) as f:
+                  for line in f:
+                      if line.startswith('SF:'):
+                          in_critical = '/domain/' in line or '/bloc/' in line
+                      elif line.startswith('LF:'):
+                          n = int(line[3:].strip())
+                          total_lf += n
+                          if in_critical: domain_lf += n
+                      elif line.startswith('LH:'):
+                          n = int(line[3:].strip())
+                          total_lh += n
+                          if in_critical: domain_lh += n
+          overall = (total_lh / total_lf * 100) if total_lf else 0
+          critical = (domain_lh / domain_lf * 100) if domain_lf else 0
+          print(f'Overall coverage: {overall:.1f}% (min 70.0%)')
+          print(f'Domain + BLoC coverage: {critical:.1f}% (min 90.0%)')
+          if overall < 70.0 or critical < 90.0:
+              sys.exit(1)
+          PY
+
+      - name: Build dev flavor APK (debug)
+        working-directory: apps/shelf_app
+        run: flutter build apk --flavor dev -t lib/main_dev.dart --debug
+
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov-coverage
+          path: '**/coverage/lcov.info'
+          retention-days: 14
+
+  ios-best-effort:
+    name: iOS Build Check (Best-Effort)
+    runs-on: macos-latest
+    continue-on-error: true
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.29.0'
+          channel: 'stable'
+          cache: true
+      - run: dart pub global activate melos 6.3.2
+      - run: melos bootstrap
+      - working-directory: apps/shelf_app
+        run: flutter build ios --flavor dev -t lib/main_dev.dart --no-codesign

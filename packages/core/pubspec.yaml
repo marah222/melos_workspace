@@ -1,0 +1,21 @@
+name: core
+description: Shared domain primitives, networking, secure storage, and flavor config.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: '^3.7.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  dio: ^5.8.0+1
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.5.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  very_good_analysis: ^7.0.0

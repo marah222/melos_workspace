@@ -1,0 +1,34 @@
+name: flutter_clean_bloc_reference
+repository: https://github.com/your-org/flutter-clean-bloc-reference
+
+packages:
+  - apps/*
+  - packages/*
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+
+scripts:
+  format:check:
+    run: melos exec -- dart format --output=none --set-exit-if-changed lib test
+    description: Verify Dart formatting across every package (NFR-03).
+
+  analyze:
+    run: melos exec -- flutter analyze --fatal-infos
+    description: Run static analysis with zero issues allowed (NFR-03).
+
+  test:
+    run: melos exec --dir-exists=test -- flutter test --coverage
+    description: Run unit, widget, and architecture tests with lcov coverage (NFR-02).
+
+  gen:
+    run: melos exec --depends-on=build_runner -- dart run build_runner build --delete-conflicting-outputs
+    description: Run build_runner code generation across packages using DTO/DI codegen.
+
+  check:
+    run: |
+      melos run format:check &&
+      melos run analyze &&
+      melos run test
+    description: Full local verification gate required after every task (T1-T10).

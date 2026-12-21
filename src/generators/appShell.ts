@@ -400,6 +400,38 @@ ${flavors
 `,
     },
     {
+      path: `${prefix}/android/app/src/main/AndroidManifest.xml`,
+      packageGroup: 'app',
+      layer: 'flavors',
+      language: 'text',
+      summary: 'Android manifest referencing the flavor-specific @string/app_name resource.',
+      reqIds: ['FR-APP-02'],
+      content: `<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="@string/app_name"
+        android:name="\${applicationName}">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>
+`,
+    },
+    {
       path: `${prefix}/test/router_guard_test.dart`,
       packageGroup: 'app',
       layer: 'test',

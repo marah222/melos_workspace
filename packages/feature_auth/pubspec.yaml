@@ -1,0 +1,28 @@
+name: feature_auth
+description: Authentication feature package with strict Clean Architecture layers.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: '^3.7.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  core:
+    path: ../core
+  dio: ^5.8.0+1
+  equatable: ^2.0.7
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.0
+  get_it: ^8.0.3
+  json_annotation: ^4.9.0
+
+dev_dependencies:
+  bloc_test: ^10.0.0
+  build_runner: ^2.4.15
+  flutter_test:
+    sdk: flutter
+  json_serializable: ^6.9.4
+  mocktail: ^1.0.4
+  very_good_analysis: ^7.0.0

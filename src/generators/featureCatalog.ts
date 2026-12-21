@@ -1039,7 +1039,7 @@ class ProductCard extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Text(
-              '\\\${product.price.toStringAsFixed(2)}',
+              '\\\$\${product.price.toStringAsFixed(2)}',
               style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
           ],

@@ -1,0 +1,9 @@
+{
+  "@@locale": "en",
+  "appTitle": "Shelf",
+  "signIn": "Sign in",
+  "searchHint": "Search products",
+  "offlineBanner": "Offline mode — showing last cached first page.",
+  "emptyResults": "No products found.",
+  "retry": "Retry"
+}

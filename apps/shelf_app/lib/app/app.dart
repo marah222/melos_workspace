@@ -9,7 +9,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
-import 'router.dart';
+import 'package:shelf_app/app/router.dart';
 
 /// Root widget composing global AuthBloc, Material 3 themes, and GoRouter.
 class ShelfApp extends StatefulWidget {
@@ -56,9 +56,9 @@ class _ShelfAppState extends State<ShelfApp> {
 
   @override
   void dispose() {
-    _unauthSub.cancel();
+    unawaited(_unauthSub.cancel());
     _router.dispose();
-    _authBloc.close();
+    unawaited(_authBloc.close());
     super.dispose();
   }
 

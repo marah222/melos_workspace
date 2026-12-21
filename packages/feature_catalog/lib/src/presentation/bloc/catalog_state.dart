@@ -3,7 +3,22 @@ import 'package:equatable/equatable.dart';
 import 'package:feature_catalog/src/domain/entities/product.dart';
 
 /// High-level screen state for the catalog page.
-enum CatalogStatus { initial, loading, success, empty, failure }
+enum CatalogStatus {
+  /// Initial state before the first load starts.
+  initial,
+
+  /// First page load or search is currently in flight.
+  loading,
+
+  /// Products loaded successfully (online or from offline cache).
+  success,
+
+  /// Query succeeded with zero matching items.
+  empty,
+
+  /// Request failed with no cached fallback available.
+  failure,
+}
 
 /// Immutable state snapshot emitted by [CatalogBloc].
 class CatalogState extends Equatable {

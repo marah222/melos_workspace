@@ -1,7 +1,6 @@
 name: shelf_app
 description: Composition root for the Shelf reference application.
 publish_to: none
-resolution: workspace
 
 environment:
   sdk: '^3.7.0'

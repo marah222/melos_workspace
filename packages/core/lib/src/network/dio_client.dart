@@ -17,7 +17,7 @@ Dio createDioClient({
   );
   dio.interceptors.add(authInterceptor);
   if (config.enableLogging) {
-    dio.interceptors.add(LogInterceptor(requestBody: false, responseBody: false));
+    dio.interceptors.add(LogInterceptor(responseBody: false));
   }
   return dio;
 }

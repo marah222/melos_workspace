@@ -19,7 +19,6 @@ export function generateAppShell(config: WorkspaceConfig): VirtualFile[] {
       content: `name: ${app}
 description: Composition root for the ${config.appDisplayName} reference application.
 publish_to: none
-resolution: workspace
 
 environment:
   sdk: '${config.dartSdkRange}'
@@ -158,7 +157,7 @@ class GoRouterRefreshStream extends ChangeNotifier {
 
   @override
   void dispose() {
-    _sub.cancel();
+    unawaited(_sub.cancel());
     super.dispose();
   }
 }
@@ -240,7 +239,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';${
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
-import 'router.dart';
+import 'package:${app}/app/router.dart';
 
 /// Root widget composing global AuthBloc, Material 3 themes, and GoRouter.
 class ShelfApp extends StatefulWidget {
@@ -287,9 +286,9 @@ class _ShelfAppState extends State<ShelfApp> {
 
   @override
   void dispose() {
-    _unauthSub.cancel();
+    unawaited(_unauthSub.cancel());
     _router.dispose();
-    _authBloc.close();
+    unawaited(_authBloc.close());
     super.dispose();
   }
 
@@ -338,8 +337,8 @@ class _ShelfAppState extends State<ShelfApp> {
 import 'package:core/core.dart';
 import 'package:flutter/widgets.dart';
 
-import 'app/app.dart';
-import 'app/di.dart';
+import 'package:${app}/app/app.dart';
+import 'package:${app}/app/di.dart';
 
 /// Shared entrypoint bootstrapping bindings, DI container, and [ShelfApp].
 Future<void> bootstrap(AppConfig config) async {
@@ -578,8 +577,8 @@ Iterable<File> _dartFilesIn(Directory root) sync* {
       language: 'dart',
       summary: `Entrypoint for the ${flavor.name} flavor.`,
       reqIds: ['FR-APP-02'],
-      content: `import 'app/config/flavor_configs.dart';
-import 'bootstrap.dart';
+      content: `import 'package:${app}/app/config/flavor_configs.dart';
+import 'package:${app}/bootstrap.dart';
 
 Future<void> main() => bootstrap(FlavorConfigs.${flavor.name});
 `,

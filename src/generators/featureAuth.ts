@@ -16,7 +16,6 @@ export function generateFeatureAuth(config: WorkspaceConfig): VirtualFile[] {
       content: `name: ${pkg}
 description: ${config.featureOne.label} feature package with strict Clean Architecture layers.
 publish_to: none
-resolution: workspace
 
 environment:
   sdk: '${config.dartSdkRange}'
@@ -50,19 +49,18 @@ dev_dependencies:
       language: 'dart',
       summary: `Public API barrel and DI module registration for ${pkg}.`,
       content: `/// Public API for ${pkg}. Internals under src/ are private by convention.
-library ${pkg};
+library;
 
 import 'package:core/core.dart';
 import 'package:dio/dio.dart';
+import 'package:${pkg}/src/data/datasources/auth_fake_data_source.dart';
+import 'package:${pkg}/src/data/datasources/auth_remote_data_source.dart';
+import 'package:${pkg}/src/data/repository_impl/auth_repository_impl.dart';
+import 'package:${pkg}/src/domain/repositories/auth_repository.dart';
+import 'package:${pkg}/src/domain/usecases/restore_session.dart';
+import 'package:${pkg}/src/domain/usecases/sign_in.dart';
+import 'package:${pkg}/src/domain/usecases/sign_out.dart';
 import 'package:get_it/get_it.dart';
-
-import 'src/data/datasources/auth_fake_data_source.dart';
-import 'src/data/datasources/auth_remote_data_source.dart';
-import 'src/data/repository_impl/auth_repository_impl.dart';
-import 'src/domain/repositories/auth_repository.dart';
-import 'src/domain/usecases/restore_session.dart';
-import 'src/domain/usecases/sign_in.dart';
-import 'src/domain/usecases/sign_out.dart';
 
 export 'src/domain/entities/session.dart';
 export 'src/domain/repositories/auth_repository.dart';

@@ -1,7 +1,6 @@
 name: feature_catalog
 description: Catalog feature package with offline-first caching and BLoC concurrency.
 publish_to: none
-resolution: workspace
 
 environment:
   sdk: '^3.7.0'

@@ -16,3 +16,5 @@ linter:
     avoid_print: true
     prefer_single_quotes: true
     always_use_package_imports: true
+    lines_longer_than_80_chars: false
+    sort_pub_dependencies: false

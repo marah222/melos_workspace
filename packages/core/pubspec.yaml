@@ -1,7 +1,6 @@
 name: core
 description: Shared domain primitives, networking, secure storage, and flavor config.
 publish_to: none
-resolution: workspace
 
 environment:
   sdk: '^3.7.0'

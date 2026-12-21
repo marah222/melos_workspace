@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:core/core.dart';
 import 'package:flutter/widgets.dart';
 
-import 'app/app.dart';
-import 'app/di.dart';
+import 'package:shelf_app/app/app.dart';
+import 'package:shelf_app/app/di.dart';
 
 /// Shared entrypoint bootstrapping bindings, DI container, and [ShelfApp].
 Future<void> bootstrap(AppConfig config) async {

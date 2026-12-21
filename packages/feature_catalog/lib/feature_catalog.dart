@@ -1,19 +1,18 @@
 /// Public API for feature_catalog. Internals under src/ remain private.
-library feature_catalog;
+library;
 
 import 'package:core/core.dart';
 import 'package:dio/dio.dart';
+import 'package:feature_catalog/src/data/datasources/catalog_fake_data_source.dart';
+import 'package:feature_catalog/src/data/datasources/catalog_local_data_source.dart';
+import 'package:feature_catalog/src/data/datasources/catalog_remote_data_source.dart';
+import 'package:feature_catalog/src/data/repository_impl/catalog_repository_impl.dart';
+import 'package:feature_catalog/src/domain/repositories/catalog_repository.dart';
+import 'package:feature_catalog/src/domain/usecases/clear_catalog_cache.dart';
+import 'package:feature_catalog/src/domain/usecases/get_products.dart';
+import 'package:feature_catalog/src/domain/usecases/search_products.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'src/data/datasources/catalog_fake_data_source.dart';
-import 'src/data/datasources/catalog_local_data_source.dart';
-import 'src/data/datasources/catalog_remote_data_source.dart';
-import 'src/data/repository_impl/catalog_repository_impl.dart';
-import 'src/domain/repositories/catalog_repository.dart';
-import 'src/domain/usecases/clear_catalog_cache.dart';
-import 'src/domain/usecases/get_products.dart';
-import 'src/domain/usecases/search_products.dart';
 
 export 'src/domain/entities/product.dart';
 export 'src/domain/entities/product_page.dart';

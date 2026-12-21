@@ -13,7 +13,6 @@ export function generateCorePackage(config: WorkspaceConfig): VirtualFile[] {
       content: `name: core
 description: Shared domain primitives, networking, secure storage, and flavor config.
 publish_to: none
-resolution: workspace
 
 environment:
   sdk: '${config.dartSdkRange}'
@@ -40,7 +39,7 @@ dev_dependencies:
       language: 'dart',
       summary: 'Public API barrel for packages/core.',
       content: `/// Public exports for the shared core package.
-library core;
+library;
 
 export 'src/config/app_config.dart';
 export 'src/failure.dart';
@@ -372,7 +371,7 @@ Dio createDioClient({
   );
   dio.interceptors.add(authInterceptor);
   if (config.enableLogging) {
-    dio.interceptors.add(LogInterceptor(requestBody: false, responseBody: false));
+    dio.interceptors.add(LogInterceptor(responseBody: false));
   }
   return dio;
 }

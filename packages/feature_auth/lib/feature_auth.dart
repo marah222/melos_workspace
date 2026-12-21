@@ -1,17 +1,16 @@
 /// Public API for feature_auth. Internals under src/ are private by convention.
-library feature_auth;
+library;
 
 import 'package:core/core.dart';
 import 'package:dio/dio.dart';
+import 'package:feature_auth/src/data/datasources/auth_fake_data_source.dart';
+import 'package:feature_auth/src/data/datasources/auth_remote_data_source.dart';
+import 'package:feature_auth/src/data/repository_impl/auth_repository_impl.dart';
+import 'package:feature_auth/src/domain/repositories/auth_repository.dart';
+import 'package:feature_auth/src/domain/usecases/restore_session.dart';
+import 'package:feature_auth/src/domain/usecases/sign_in.dart';
+import 'package:feature_auth/src/domain/usecases/sign_out.dart';
 import 'package:get_it/get_it.dart';
-
-import 'src/data/datasources/auth_fake_data_source.dart';
-import 'src/data/datasources/auth_remote_data_source.dart';
-import 'src/data/repository_impl/auth_repository_impl.dart';
-import 'src/domain/repositories/auth_repository.dart';
-import 'src/domain/usecases/restore_session.dart';
-import 'src/domain/usecases/sign_in.dart';
-import 'src/domain/usecases/sign_out.dart';
 
 export 'src/domain/entities/session.dart';
 export 'src/domain/repositories/auth_repository.dart';

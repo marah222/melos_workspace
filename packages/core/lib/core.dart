@@ -1,5 +1,5 @@
 /// Public exports for the shared core package.
-library core;
+library;
 
 export 'src/config/app_config.dart';
 export 'src/failure.dart';

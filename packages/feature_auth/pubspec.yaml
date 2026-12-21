@@ -1,7 +1,6 @@
 name: feature_auth
 description: Authentication feature package with strict Clean Architecture layers.
 publish_to: none
-resolution: workspace
 
 environment:
   sdk: '^3.7.0'

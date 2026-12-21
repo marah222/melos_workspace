@@ -1,0 +1,6 @@
+{
+  "name": "Shelf Melos Blueprint Studio",
+  "description": "Interactive specification studio and code generator for the flutter-clean-bloc-reference Melos monorepo with Clean Architecture, BLoC, manual get_it DI, flavors, tests, ADRs, and GitHub Actions CI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
